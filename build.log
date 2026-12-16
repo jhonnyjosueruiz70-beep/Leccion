@@ -1,0 +1,22 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------< ec.edu.espoch:yasuniexplora >---------------------
+[INFO] Building yasuniexplora 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ yasuniexplora ---
+[INFO] Deleting C:\Users\User\Documents\NetBeansProjects\Leccion\target
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ yasuniexplora ---
+[INFO] Copying 4 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.8.0:compile (default-compile) @ yasuniexplora ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 23 source files to C:\Users\User\Documents\NetBeansProjects\Leccion\target\classes
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  1.285 s
+[INFO] Finished at: 2026-12-16T14:42:47-05:00
+[INFO] ------------------------------------------------------------------------

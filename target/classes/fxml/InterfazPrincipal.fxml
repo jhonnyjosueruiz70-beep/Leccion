@@ -7,93 +7,202 @@
 <?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
 
 <AnchorPane xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ec.edu.espoch.yasuniexplora.Controlador.ControladorInterfaz.InterfazPrincipalController">
-    <stylesheets>
-        <URL value="'styles/interfazprincipal.css'" />
-    </stylesheets>
     <children>
-        <AnchorPane fx:id="tarjetaPrincipal" styleClass="tarjeta-principal" AnchorPane.topAnchor="10.0" AnchorPane.leftAnchor="10.0" AnchorPane.rightAnchor="10.0" AnchorPane.bottomAnchor="50.0">
+        <!-- Encabezado de la aplicación -->
+        <VBox AnchorPane.leftAnchor="10.0" AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="10.0">
+            <children>
+                <Label text="YASUNÍ EXPLORA" styleClass="titulo-app" />
+                <Label text="Sistema de Gestión de Recorridos Guiados" styleClass="subtitulo-app" />
+            </children>
+            <spacing>5</spacing>
+        </VBox>
+
+        <AnchorPane fx:id="tarjetaPrincipal" styleClass="tarjeta-principal" AnchorPane.topAnchor="60.0" AnchorPane.leftAnchor="10.0" AnchorPane.rightAnchor="10.0" AnchorPane.bottomAnchor="70.0">
             <children>
                 <!-- Panel a) Registrar recorrido -->
-                <AnchorPane styleClass="panel-resultado" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="10.0" AnchorPane.rightAnchor="495.0" AnchorPane.bottomAnchor="395.0">
+                <VBox styleClass="panel-resultado" AnchorPane.leftAnchor="15.0" AnchorPane.topAnchor="15.0" AnchorPane.rightAnchor="500.0" AnchorPane.bottomAnchor="380.0">
                     <children>
-                        <Label text="Código:" styleClass="etiqueta-campo" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="10.0" />
-                        <TextField fx:id="campoCodigo" styleClass="campo-entrada" AnchorPane.leftAnchor="100.0" AnchorPane.topAnchor="10.0" AnchorPane.rightAnchor="10.0" />
-                        <Label text="Nombre:" styleClass="etiqueta-campo" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="45.0" />
-                        <TextField fx:id="campoNombre" styleClass="campo-entrada" AnchorPane.leftAnchor="100.0" AnchorPane.topAnchor="45.0" AnchorPane.rightAnchor="10.0" />
-                        <Label text="Tipo:" styleClass="etiqueta-campo" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="80.0" />
-                        <ComboBox fx:id="comboTipo" AnchorPane.leftAnchor="100.0" AnchorPane.topAnchor="80.0" AnchorPane.rightAnchor="10.0" />
-                        <Label text="Minutos educativos:" styleClass="etiqueta-campo" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="115.0" />
-                        <TextField fx:id="campoMinutosEducativos" styleClass="campo-entrada" AnchorPane.leftAnchor="160.0" AnchorPane.topAnchor="115.0" AnchorPane.rightAnchor="10.0" />
-                        <Button fx:id="btnRegistrar" text="Registrar recorrido" onAction="#onRegistrarRecorrido" styleClass="boton-primario" AnchorPane.leftAnchor="100.0" AnchorPane.topAnchor="155.0" />
-                        <Button fx:id="btnLimpiar" text="Limpiar" onAction="#onLimpiar" styleClass="boton-secundario" AnchorPane.leftAnchor="250.0" AnchorPane.topAnchor="155.0" />
+                        <Label text="REGISTRAR RECORRIDO" styleClass="seccion-titulo" />
+                        <HBox spacing="10">
+                            <children>
+                                <Label text="Código:" styleClass="etiqueta-campo" />
+                                <TextField fx:id="campoCodigo" styleClass="campo-entrada" />
+                            </children>
+                        </HBox>
+                        <HBox spacing="10">
+                            <children>
+                                <Label text="Nombre:" styleClass="etiqueta-campo" />
+                                <TextField fx:id="campoNombre" styleClass="campo-entrada" />
+                            </children>
+                        </HBox>
+                        <HBox spacing="10">
+                            <children>
+                                <Label text="Tipo:" styleClass="etiqueta-campo" />
+                                <ComboBox fx:id="comboTipo" styleClass="combo-box" />
+                            </children>
+                        </HBox>
+                        <HBox spacing="10">
+                            <children>
+                                <Label text="Minutos educativos:" styleClass="etiqueta-campo" />
+                                <TextField fx:id="campoMinutosEducativos" styleClass="campo-entrada" />
+                            </children>
+                        </HBox>
+                        <HBox spacing="10">
+                            <children>
+                                <Button fx:id="btnRegistrar" text="Registrar recorrido" onAction="#onRegistrarRecorrido" styleClass="boton-primario" />
+                                <Button fx:id="btnLimpiar" text="Limpiar" onAction="#onLimpiar" styleClass="boton-secundario" />
+                            </children>
+                        </HBox>
                     </children>
-                </AnchorPane>
+                    <spacing>10</spacing>
+                    <padding><Insets top="10" right="10" bottom="10" left="10" /></padding>
+                </VBox>
 
                 <!-- Panel b) Agregar sendero -->
-                <AnchorPane styleClass="panel-resultado" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="255.0" AnchorPane.rightAnchor="495.0" AnchorPane.bottomAnchor="210.0">
+                <VBox styleClass="panel-resultado" AnchorPane.leftAnchor="15.0" AnchorPane.topAnchor="255.0" AnchorPane.rightAnchor="500.0" AnchorPane.bottomAnchor="220.0">
                     <children>
-                        <Label text="Recorrido:" styleClass="etiqueta-campo" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="10.0" />
-                        <ComboBox fx:id="comboRecorrido" AnchorPane.leftAnchor="110.0" AnchorPane.topAnchor="10.0" AnchorPane.rightAnchor="10.0" />
-                        <Label text="Nombre sendero:" styleClass="etiqueta-campo" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="45.0" />
-                        <TextField fx:id="campoNombreSendero" styleClass="campo-entrada" AnchorPane.leftAnchor="140.0" AnchorPane.topAnchor="45.0" AnchorPane.rightAnchor="10.0" />
-                        <Label text="Tiempo (min):" styleClass="etiqueta-campo" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="80.0" />
-                        <TextField fx:id="campoMinutosSendero" styleClass="campo-entrada" AnchorPane.leftAnchor="120.0" AnchorPane.topAnchor="80.0" AnchorPane.rightAnchor="10.0" />
-                        <Label text="Longitud (km):" styleClass="etiqueta-campo" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="115.0" />
-                        <TextField fx:id="campoKmSendero" styleClass="campo-entrada" AnchorPane.leftAnchor="120.0" AnchorPane.topAnchor="115.0" AnchorPane.rightAnchor="10.0" />
-                        <Button fx:id="btnAgregarSendero" text="Agregar sendero" onAction="#onAgregarSendero" styleClass="boton-primario" AnchorPane.leftAnchor="120.0" AnchorPane.topAnchor="150.0" />
+                        <Label text="AGREGAR SENDERO" styleClass="seccion-titulo" />
+                        <HBox spacing="10">
+                            <children>
+                                <Label text="Recorrido:" styleClass="etiqueta-campo" />
+                                <ComboBox fx:id="comboRecorrido" styleClass="combo-box" />
+                            </children>
+                        </HBox>
+                        <HBox spacing="10">
+                            <children>
+                                <Label text="Nombre sendero:" styleClass="etiqueta-campo" />
+                                <TextField fx:id="campoNombreSendero" styleClass="campo-entrada" />
+                            </children>
+                        </HBox>
+                        <HBox spacing="10">
+                            <children>
+                                <Label text="Tiempo (min):" styleClass="etiqueta-campo" />
+                                <TextField fx:id="campoMinutosSendero" styleClass="campo-entrada" />
+                            </children>
+                        </HBox>
+                        <HBox spacing="10">
+                            <children>
+                                <Label text="Longitud (km):" styleClass="etiqueta-campo" />
+                                <TextField fx:id="campoKmSendero" styleClass="campo-entrada" />
+                            </children>
+                        </HBox>
+                        <HBox spacing="10">
+                            <children>
+                                <Button fx:id="btnAgregarSendero" text="Agregar sendero" onAction="#onAgregarSendero" styleClass="boton-primario" />
+                            </children>
+                        </HBox>
                     </children>
-                </AnchorPane>
+                    <spacing>10</spacing>
+                    <padding><Insets top="10" right="10" bottom="10" left="10" /></padding>
+                </VBox>
                 <!-- Panel c) Cerrar sendero -->
-                <AnchorPane styleClass="panel-resultado" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="440.0" AnchorPane.rightAnchor="495.0" AnchorPane.bottomAnchor="130.0">
+                <VBox styleClass="panel-resultado" AnchorPane.leftAnchor="15.0" AnchorPane.topAnchor="440.0" AnchorPane.rightAnchor="500.0" AnchorPane.bottomAnchor="140.0">
                     <children>
-                        <Label text="Sendero a cerrar:" styleClass="etiqueta-campo" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="10.0" />
-                        <ComboBox fx:id="comboSendero" AnchorPane.leftAnchor="150.0" AnchorPane.topAnchor="10.0" AnchorPane.rightAnchor="10.0" />
-                        <Button fx:id="btnCerrarSendero" text="Cerrar sendero" onAction="#onCerrarSendero" styleClass="boton-secundario" AnchorPane.leftAnchor="150.0" AnchorPane.topAnchor="45.0" />
+                        <Label text="CERRAR SENDERO" styleClass="seccion-titulo" />
+                        <HBox spacing="10">
+                            <children>
+                                <Label text="Sendero a cerrar:" styleClass="etiqueta-campo" />
+                                <ComboBox fx:id="comboSendero" styleClass="combo-box" />
+                            </children>
+                        </HBox>
+                        <HBox spacing="10">
+                            <children>
+                                <Button fx:id="btnCerrarSendero" text="Cerrar sendero" onAction="#onCerrarSendero" styleClass="boton-secundario" />
+                            </children>
+                        </HBox>
                     </children>
-                </AnchorPane>
+                    <spacing>10</spacing>
+                    <padding><Insets top="10" right="10" bottom="10" left="10" /></padding>
+                </VBox>
 
                 <!-- Panel d) Simular dificultad -->
-                <AnchorPane styleClass="panel-resultado" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="520.0" AnchorPane.rightAnchor="495.0" AnchorPane.bottomAnchor="0.0">
+                <VBox styleClass="panel-resultado" AnchorPane.leftAnchor="15.0" AnchorPane.topAnchor="525.0" AnchorPane.rightAnchor="500.0" AnchorPane.bottomAnchor="15.0">
                     <children>
-                        <Label text="Porcentaje incremento (%):" styleClass="etiqueta-campo" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="10.0" />
-                        <TextField fx:id="campoPorcentaje" styleClass="campo-entrada" AnchorPane.leftAnchor="180.0" AnchorPane.topAnchor="10.0" AnchorPane.rightAnchor="10.0" />
-                        <Button fx:id="btnSimular" text="Simular" onAction="#onSimular" styleClass="boton-primario" AnchorPane.leftAnchor="180.0" AnchorPane.topAnchor="45.0" />
-                        <Label fx:id="etiquetaFactorSimulado" styleClass="etiqueta-resultado-titulo" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="80.0" AnchorPane.rightAnchor="10.0" />
-                        <Button fx:id="btnAceptar" text="Aceptar factor" onAction="#onAceptarFactor" styleClass="boton-primario" AnchorPane.leftAnchor="180.0" AnchorPane.topAnchor="105.0" />
-                        <Button fx:id="btnDescartar" text="Descartar" onAction="#onDescartarFactor" styleClass="boton-secundario" AnchorPane.leftAnchor="300.0" AnchorPane.topAnchor="105.0" />
+                        <Label text="SIMULAR DIFICULTAD" styleClass="seccion-titulo" />
+                        <HBox spacing="10">
+                            <children>
+                                <Label text="Porcentaje incremento (%):" styleClass="etiqueta-campo" />
+                                <TextField fx:id="campoPorcentaje" styleClass="campo-entrada" />
+                            </children>
+                        </HBox>
+                        <HBox spacing="10">
+                            <children>
+                                <Button fx:id="btnSimular" text="Simular" onAction="#onSimular" styleClass="boton-primario" />
+                            </children>
+                        </HBox>
+                        <Label fx:id="etiquetaFactorSimulado" styleClass="etiqueta-resultado-titulo" />
+                        <HBox spacing="10">
+                            <children>
+                                <Button fx:id="btnAceptar" text="Aceptar factor" onAction="#onAceptarFactor" styleClass="boton-primario" />
+                                <Button fx:id="btnDescartar" text="Descartar" onAction="#onDescartarFactor" styleClass="boton-secundario" />
+                            </children>
+                        </HBox>
                     </children>
-                </AnchorPane>
+                    <spacing>10</spacing>
+                    <padding><Insets top="10" right="10" bottom="10" left="10" /></padding>
+                </VBox>
 
                 <!-- Panel e) Asignar recursos -->
-                <AnchorPane styleClass="panel-resultado" AnchorPane.leftAnchor="500.0" AnchorPane.topAnchor="10.0" AnchorPane.rightAnchor="10.0" AnchorPane.bottomAnchor="510.0">
+                <VBox styleClass="panel-resultado" AnchorPane.leftAnchor="515.0" AnchorPane.topAnchor="15.0" AnchorPane.rightAnchor="15.0" AnchorPane.bottomAnchor="500.0">
                     <children>
-                        <Label text="Guía:" styleClass="etiqueta-campo" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="10.0" />
-                        <ComboBox fx:id="comboGuia" AnchorPane.leftAnchor="80.0" AnchorPane.topAnchor="10.0" AnchorPane.rightAnchor="10.0" />
-                        <Label text="Dispositivo:" styleClass="etiqueta-campo" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="45.0" />
-                        <ComboBox fx:id="comboDispositivo" AnchorPane.leftAnchor="100.0" AnchorPane.topAnchor="45.0" AnchorPane.rightAnchor="10.0" />
-                        <Button fx:id="btnAsignar" text="Asignar recursos al recorrido seleccionado" onAction="#onAsignarRecursos" styleClass="boton-primario" AnchorPane.leftAnchor="100.0" AnchorPane.topAnchor="80.0" />
+                        <Label text="ASIGNAR RECURSOS" styleClass="seccion-titulo" />
+                        <HBox spacing="10">
+                            <children>
+                                <Label text="Guía:" styleClass="etiqueta-campo" />
+                                <ComboBox fx:id="comboGuia" styleClass="combo-box" />
+                            </children>
+                        </HBox>
+                        <HBox spacing="10">
+                            <children>
+                                <Label text="Dispositivo:" styleClass="etiqueta-campo" />
+                                <ComboBox fx:id="comboDispositivo" styleClass="combo-box" />
+                            </children>
+                        </HBox>
+                        <HBox spacing="10">
+                            <children>
+                                <Button fx:id="btnAsignar" text="Asignar recursos al recorrido seleccionado" onAction="#onAsignarRecursos" styleClass="boton-primario" />
+                            </children>
+                        </HBox>
                     </children>
-                </AnchorPane>
+                    <spacing>10</spacing>
+                    <padding><Insets top="10" right="10" bottom="10" left="10" /></padding>
+                </VBox>
 
                 <!-- Panel f) Orden -->
-                <AnchorPane styleClass="panel-resultado" AnchorPane.leftAnchor="500.0" AnchorPane.topAnchor="140.0" AnchorPane.rightAnchor="10.0" AnchorPane.bottomAnchor="430.0">
+                <VBox styleClass="panel-resultado" AnchorPane.leftAnchor="515.0" AnchorPane.topAnchor="145.0" AnchorPane.rightAnchor="15.0" AnchorPane.bottomAnchor="430.0">
                     <children>
-                        <Label text="Criterio:" styleClass="etiqueta-campo" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="10.0" />
-                        <ComboBox fx:id="comboCriterio" AnchorPane.leftAnchor="110.0" AnchorPane.topAnchor="10.0" AnchorPane.rightAnchor="10.0" />
-                        <Button fx:id="btnOrdenar" text="Ordenar recorridos" onAction="#onOrdenar" styleClass="boton-primario" AnchorPane.leftAnchor="110.0" AnchorPane.topAnchor="45.0" />
+                        <Label text="ORDENAR RECORRIDOS" styleClass="seccion-titulo" />
+                        <HBox spacing="10">
+                            <children>
+                                <Label text="Criterio:" styleClass="etiqueta-campo" />
+                                <ComboBox fx:id="comboCriterio" styleClass="combo-box" />
+                            </children>
+                        </HBox>
+                        <HBox spacing="10">
+                            <children>
+                                <Button fx:id="btnOrdenar" text="Ordenar recorridos" onAction="#onOrdenar" styleClass="boton-primario" />
+                            </children>
+                        </HBox>
                     </children>
-                </AnchorPane>
+                    <spacing>10</spacing>
+                    <padding><Insets top="10" right="10" bottom="10" left="10" /></padding>
+                </VBox>
 
                 <!-- Panel g) Vista de recorridos -->
-                <AnchorPane styleClass="panel-resultado" AnchorPane.leftAnchor="500.0" AnchorPane.topAnchor="220.0" AnchorPane.rightAnchor="10.0" AnchorPane.bottomAnchor="0.0">
+                <VBox styleClass="panel-resultado" AnchorPane.leftAnchor="515.0" AnchorPane.topAnchor="225.0" AnchorPane.rightAnchor="15.0" AnchorPane.bottomAnchor="15.0">
                     <children>
-                        <TextArea fx:id="areaRecorridos" editable="false" wrapText="true" AnchorPane.topAnchor="10.0" AnchorPane.leftAnchor="10.0" AnchorPane.rightAnchor="10.0" AnchorPane.bottomAnchor="10.0" />
+                        <Label text="VISTA DE RECORRIDOS" styleClass="seccion-titulo" />
+                        <TextArea fx:id="areaRecorridos" editable="false" wrapText="true" />
                     </children>
-                </AnchorPane>
+                    <spacing>10</spacing>
+                    <padding><Insets top="10" right="10" bottom="10" left="10" /></padding>
+                </VBox>
             </children>
         </AnchorPane>
-        <Label fx:id="etiquetaEstado" text="Listo" styleClass="estado-neutro" AnchorPane.leftAnchor="10.0" AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="655.0" AnchorPane.bottomAnchor="10.0" />
+        <Label fx:id="etiquetaEstado" text="Listo" styleClass="estado-neutro" AnchorPane.leftAnchor="10.0" AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="665.0" AnchorPane.bottomAnchor="10.0" />
     </children>
 </AnchorPane>

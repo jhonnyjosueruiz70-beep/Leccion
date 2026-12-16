@@ -12,6 +12,7 @@ public class App extends Application {
     public void start(Stage stage) throws Exception {
         Parent root = FXMLLoader.load(App.class.getResource("/fxml/InterfazPrincipal.fxml"));
         Scene scene = new Scene(root, 1000, 700);
+        scene.getStylesheets().add(App.class.getResource("/styles/interfazprincipal.css").toExternalForm());
         stage.setTitle("Yasuní Explora - Recorridos guiados");
         stage.setScene(scene);
         stage.show();

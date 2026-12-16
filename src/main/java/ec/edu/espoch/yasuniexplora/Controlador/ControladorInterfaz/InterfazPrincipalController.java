@@ -12,6 +12,7 @@ import ec.edu.espoch.yasuniexplora.Modelo.DispositivoComunicacion;
 import ec.edu.espoch.yasuniexplora.Modelo.Guia;
 import ec.edu.espoch.yasuniexplora.Modelo.PlanificadorRecorridos;
 import ec.edu.espoch.yasuniexplora.Modelo.Recorrido;
+import ec.edu.espoch.yasuniexplora.Modelo.RecorridoRegular;
 import ec.edu.espoch.yasuniexplora.Modelo.RecorridoInterpretativo;
 import ec.edu.espoch.yasuniexplora.Modelo.Sendero;
 import java.net.URL;
