@@ -2,23 +2,26 @@
   xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <groupId>ec.edu.espoch</groupId>
-    <artifactId>Leccion</artifactId>
+    <artifactId>yasuniexplora</artifactId>
+    <packaging>jar</packaging>
     <version>1.0-SNAPSHOT</version>
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.source>11</maven.compiler.source>
         <maven.compiler.target>11</maven.compiler.target>
+        <release>11</release>
+        <javafx.version>21.0.9</javafx.version>
     </properties>
     <dependencies>
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-controls</artifactId>
-            <version>21.0.9</version>
+            <version>${javafx.version}</version>
         </dependency>
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-fxml</artifactId>
-            <version>21.0.9</version>
+            <version>${javafx.version}</version>
         </dependency>
     </dependencies>
     <build>
@@ -36,7 +39,7 @@
                 <artifactId>javafx-maven-plugin</artifactId>
                 <version>0.0.8</version>
                 <configuration>
-                    <mainClass>ec.edu.espoch.leccion.App</mainClass>
+                    <mainClass>ec.edu.espoch.yasuniexplora.App</mainClass>
                 </configuration>
                 <executions>
                     <execution>

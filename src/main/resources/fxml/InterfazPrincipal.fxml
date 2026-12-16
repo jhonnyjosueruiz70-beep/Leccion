@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ec.edu.espoch.yasuniexplora.Controlador.ControladorInterfaz.InterfazPrincipalController">
+    <stylesheets>
+        <URL value="'styles/interfazprincipal.css'" />
+    </stylesheets>
+    <children>
+        <AnchorPane fx:id="tarjetaPrincipal" styleClass="tarjeta-principal" AnchorPane.topAnchor="10.0" AnchorPane.leftAnchor="10.0" AnchorPane.rightAnchor="10.0" AnchorPane.bottomAnchor="50.0">
+            <children>
+                <!-- Panel a) Registrar recorrido -->
+                <AnchorPane styleClass="panel-resultado" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="10.0" AnchorPane.rightAnchor="495.0" AnchorPane.bottomAnchor="395.0">
+                    <children>
+                        <Label text="Código:" styleClass="etiqueta-campo" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="10.0" />
+                        <TextField fx:id="campoCodigo" styleClass="campo-entrada" AnchorPane.leftAnchor="100.0" AnchorPane.topAnchor="10.0" AnchorPane.rightAnchor="10.0" />
+                        <Label text="Nombre:" styleClass="etiqueta-campo" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="45.0" />
+                        <TextField fx:id="campoNombre" styleClass="campo-entrada" AnchorPane.leftAnchor="100.0" AnchorPane.topAnchor="45.0" AnchorPane.rightAnchor="10.0" />
+                        <Label text="Tipo:" styleClass="etiqueta-campo" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="80.0" />
+                        <ComboBox fx:id="comboTipo" AnchorPane.leftAnchor="100.0" AnchorPane.topAnchor="80.0" AnchorPane.rightAnchor="10.0" />
+                        <Label text="Minutos educativos:" styleClass="etiqueta-campo" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="115.0" />
+                        <TextField fx:id="campoMinutosEducativos" styleClass="campo-entrada" AnchorPane.leftAnchor="160.0" AnchorPane.topAnchor="115.0" AnchorPane.rightAnchor="10.0" />
+                        <Button fx:id="btnRegistrar" text="Registrar recorrido" onAction="#onRegistrarRecorrido" styleClass="boton-primario" AnchorPane.leftAnchor="100.0" AnchorPane.topAnchor="155.0" />
+                        <Button fx:id="btnLimpiar" text="Limpiar" onAction="#onLimpiar" styleClass="boton-secundario" AnchorPane.leftAnchor="250.0" AnchorPane.topAnchor="155.0" />
+                    </children>
+                </AnchorPane>
+
+                <!-- Panel b) Agregar sendero -->
+                <AnchorPane styleClass="panel-resultado" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="255.0" AnchorPane.rightAnchor="495.0" AnchorPane.bottomAnchor="210.0">
+                    <children>
+                        <Label text="Recorrido:" styleClass="etiqueta-campo" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="10.0" />
+                        <ComboBox fx:id="comboRecorrido" AnchorPane.leftAnchor="110.0" AnchorPane.topAnchor="10.0" AnchorPane.rightAnchor="10.0" />
+                        <Label text="Nombre sendero:" styleClass="etiqueta-campo" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="45.0" />
+                        <TextField fx:id="campoNombreSendero" styleClass="campo-entrada" AnchorPane.leftAnchor="140.0" AnchorPane.topAnchor="45.0" AnchorPane.rightAnchor="10.0" />
+                        <Label text="Tiempo (min):" styleClass="etiqueta-campo" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="80.0" />
+                        <TextField fx:id="campoMinutosSendero" styleClass="campo-entrada" AnchorPane.leftAnchor="120.0" AnchorPane.topAnchor="80.0" AnchorPane.rightAnchor="10.0" />
+                        <Label text="Longitud (km):" styleClass="etiqueta-campo" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="115.0" />
+                        <TextField fx:id="campoKmSendero" styleClass="campo-entrada" AnchorPane.leftAnchor="120.0" AnchorPane.topAnchor="115.0" AnchorPane.rightAnchor="10.0" />
+                        <Button fx:id="btnAgregarSendero" text="Agregar sendero" onAction="#onAgregarSendero" styleClass="boton-primario" AnchorPane.leftAnchor="120.0" AnchorPane.topAnchor="150.0" />
+                    </children>
+                </AnchorPane>
+                <!-- Panel c) Cerrar sendero -->
+                <AnchorPane styleClass="panel-resultado" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="440.0" AnchorPane.rightAnchor="495.0" AnchorPane.bottomAnchor="130.0">
+                    <children>
+                        <Label text="Sendero a cerrar:" styleClass="etiqueta-campo" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="10.0" />
+                        <ComboBox fx:id="comboSendero" AnchorPane.leftAnchor="150.0" AnchorPane.topAnchor="10.0" AnchorPane.rightAnchor="10.0" />
+                        <Button fx:id="btnCerrarSendero" text="Cerrar sendero" onAction="#onCerrarSendero" styleClass="boton-secundario" AnchorPane.leftAnchor="150.0" AnchorPane.topAnchor="45.0" />
+                    </children>
+                </AnchorPane>
+
+                <!-- Panel d) Simular dificultad -->
+                <AnchorPane styleClass="panel-resultado" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="520.0" AnchorPane.rightAnchor="495.0" AnchorPane.bottomAnchor="0.0">
+                    <children>
+                        <Label text="Porcentaje incremento (%):" styleClass="etiqueta-campo" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="10.0" />
+                        <TextField fx:id="campoPorcentaje" styleClass="campo-entrada" AnchorPane.leftAnchor="180.0" AnchorPane.topAnchor="10.0" AnchorPane.rightAnchor="10.0" />
+                        <Button fx:id="btnSimular" text="Simular" onAction="#onSimular" styleClass="boton-primario" AnchorPane.leftAnchor="180.0" AnchorPane.topAnchor="45.0" />
+                        <Label fx:id="etiquetaFactorSimulado" styleClass="etiqueta-resultado-titulo" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="80.0" AnchorPane.rightAnchor="10.0" />
+                        <Button fx:id="btnAceptar" text="Aceptar factor" onAction="#onAceptarFactor" styleClass="boton-primario" AnchorPane.leftAnchor="180.0" AnchorPane.topAnchor="105.0" />
+                        <Button fx:id="btnDescartar" text="Descartar" onAction="#onDescartarFactor" styleClass="boton-secundario" AnchorPane.leftAnchor="300.0" AnchorPane.topAnchor="105.0" />
+                    </children>
+                </AnchorPane>
+
+                <!-- Panel e) Asignar recursos -->
+                <AnchorPane styleClass="panel-resultado" AnchorPane.leftAnchor="500.0" AnchorPane.topAnchor="10.0" AnchorPane.rightAnchor="10.0" AnchorPane.bottomAnchor="510.0">
+                    <children>
+                        <Label text="Guía:" styleClass="etiqueta-campo" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="10.0" />
+                        <ComboBox fx:id="comboGuia" AnchorPane.leftAnchor="80.0" AnchorPane.topAnchor="10.0" AnchorPane.rightAnchor="10.0" />
+                        <Label text="Dispositivo:" styleClass="etiqueta-campo" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="45.0" />
+                        <ComboBox fx:id="comboDispositivo" AnchorPane.leftAnchor="100.0" AnchorPane.topAnchor="45.0" AnchorPane.rightAnchor="10.0" />
+                        <Button fx:id="btnAsignar" text="Asignar recursos al recorrido seleccionado" onAction="#onAsignarRecursos" styleClass="boton-primario" AnchorPane.leftAnchor="100.0" AnchorPane.topAnchor="80.0" />
+                    </children>
+                </AnchorPane>
+
+                <!-- Panel f) Orden -->
+                <AnchorPane styleClass="panel-resultado" AnchorPane.leftAnchor="500.0" AnchorPane.topAnchor="140.0" AnchorPane.rightAnchor="10.0" AnchorPane.bottomAnchor="430.0">
+                    <children>
+                        <Label text="Criterio:" styleClass="etiqueta-campo" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="10.0" />
+                        <ComboBox fx:id="comboCriterio" AnchorPane.leftAnchor="110.0" AnchorPane.topAnchor="10.0" AnchorPane.rightAnchor="10.0" />
+                        <Button fx:id="btnOrdenar" text="Ordenar recorridos" onAction="#onOrdenar" styleClass="boton-primario" AnchorPane.leftAnchor="110.0" AnchorPane.topAnchor="45.0" />
+                    </children>
+                </AnchorPane>
+
+                <!-- Panel g) Vista de recorridos -->
+                <AnchorPane styleClass="panel-resultado" AnchorPane.leftAnchor="500.0" AnchorPane.topAnchor="220.0" AnchorPane.rightAnchor="10.0" AnchorPane.bottomAnchor="0.0">
+                    <children>
+                        <TextArea fx:id="areaRecorridos" editable="false" wrapText="true" AnchorPane.topAnchor="10.0" AnchorPane.leftAnchor="10.0" AnchorPane.rightAnchor="10.0" AnchorPane.bottomAnchor="10.0" />
+                    </children>
+                </AnchorPane>
+            </children>
+        </AnchorPane>
+        <Label fx:id="etiquetaEstado" text="Listo" styleClass="estado-neutro" AnchorPane.leftAnchor="10.0" AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="655.0" AnchorPane.bottomAnchor="10.0" />
+    </children>
+</AnchorPane>
